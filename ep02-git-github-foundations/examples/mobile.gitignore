@@ -1,0 +1,53 @@
+# ==============================================================================
+# Mobile CI/CD .gitignore — iOS (Swift/Xcode), Android (Kotlin/Gradle), Flutter
+# Course: Complete CI/CD for Mobile Developers (GitHub Actions + Fastlane)
+#
+# DO COMMIT (intentionally NOT ignored below):
+#   - Package.resolved, Podfile.lock, Gemfile.lock
+#   - gradle/wrapper/gradle-wrapper.jar, gradle-wrapper.properties, gradlew
+#   - pubspec.lock (for Flutter applications)
+#   - *.xcodeproj/xcshareddata/xcschemes/*.xcscheme (shared Xcode schemes)
+#   - Normal app configuration JSON files (do NOT ignore all *.json!)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Build outputs & caches
+# ------------------------------------------------------------------------------
+DerivedData/
+build/
+.build/
+.gradle/
+.dart_tool/
+*.ipa
+*.aab
+*.apk
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+
+# ------------------------------------------------------------------------------
+# 2. Personal IDE & OS settings
+# ------------------------------------------------------------------------------
+xcuserdata/
+*.xcuserstate
+local.properties
+.DS_Store
+
+# ------------------------------------------------------------------------------
+# 3. Secrets, signing credentials & environment files
+# ------------------------------------------------------------------------------
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+key.properties
+keystore.properties
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+play-store-key.json
+google-play-key.json
+.env
+.env.*
+!.env.example
