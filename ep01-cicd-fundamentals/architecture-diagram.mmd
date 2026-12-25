@@ -1,0 +1,22 @@
+flowchart LR
+    DEV["1. Developer\nWrites Code Change"]
+    COMMIT["2. Git Commit\nLocal Snapshot"]
+    REPO["3. GitHub Repository\nPush / Pull Request"]
+
+    subgraph GHA["GitHub Actions — CI/CD Orchestrator"]
+        direction LR
+        WF["4. GitHub Actions Workflow\nEvent Trigger + Clean Runner\n(macOS for iOS / Linux for Android)"]
+        BUILD["5. Build & Automated Tests\nXcode + XCTest / Gradle + JUnit\n(Flutter invokes both)"]
+        subgraph FL["Fastlane — Mobile Automation Layer"]
+            direction LR
+            LANE["6. Fastlane Lanes\nReproducible Build & Release Recipes"]
+            SIGN["7. Code Signing\niOS: Certs + Profiles + API Key\nAndroid: Upload Key -> .aab"]
+            DIST["8. Beta Distribution\nTestFlight & Google Play\nInternal Testing"]
+            LANE --> SIGN --> DIST
+        end
+        GATE["9. Release Approval Gate\nHuman Sign-off + Store Review\n(App Store & Google Play)"]
+        WF --> BUILD --> LANE
+        DIST --> GATE
+    end
+
+    DEV --> COMMIT --> REPO --> WF
